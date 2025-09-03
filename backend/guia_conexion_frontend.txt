@@ -1,0 +1,65 @@
+Guía rápida para conectar el frontend con el backend FastAPI
+===========================================================
+
+1. Asegúrate de que el backend esté corriendo
+---------------------------------------------
+Ejecuta en terminal:
+
+    uvicorn app.main:app --reload
+
+Por defecto, la API estará disponible en: http://localhost:8000
+
+2. Configura CORS en FastAPI
+----------------------------
+Ya está configurado en `main.py` para aceptar peticiones desde cualquier origen. Si usas dominio propio en producción, cámbialo en `allow_origins`.
+
+3. Ejemplo de petición desde el frontend (JavaScript)
+-----------------------------------------------------
+
+```javascript
+// Ejemplo: Crear una veterinaria
+fetch("http://localhost:8000/veterinarias/", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    nombre: "Veterinaria Central",
+    direccion: "Calle 123",
+    telefono: "123456789",
+    email: "central@vet.com",
+    especialidades: "caninos, felinos",
+    horario: "9:00-18:00"
+  })
+})
+.then(res => res.json())
+.then(data => console.log(data));
+```
+
+4. Endpoints REST disponibles
+----------------------------
+- GET /veterinarias/        → Listar veterinarias
+- POST /veterinarias/       → Crear veterinaria
+- GET /veterinarias/{id}    → Obtener veterinaria por id
+- ... (similar para otras entidades)
+
+5. Recomendaciones
+------------------
+- Usa fetch o axios en el frontend para consumir la API.
+- Revisa la documentación de FastAPI para detalles de cada endpoint.
+- Si tienes problemas de conexión, revisa que el backend esté corriendo y que la URL sea correcta.
+
+6. Ejemplo con React
+--------------------
+```javascript
+useEffect(() => {
+  fetch("http://localhost:8000/veterinarias/")
+    .then(res => res.json())
+    .then(data => setVeterinarias(data));
+}, []);
+```
+
+7. Seguridad
+------------
+- No uses allow_origins=["*"] en producción, especifica el dominio de tu frontend.
+- Considera agregar autenticación si tu app lo requiere.
+
+¡Listo! Así puedes conectar tu frontend con FastAPI en este proyecto.
